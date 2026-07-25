@@ -1,7 +1,7 @@
 {
 	"InstallScripts" : 
 	[
-		"/home/jonan/repos/C-media-server/build/cmake_install.cmake"
+		"/home/jonan/repos/VidStream/build/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

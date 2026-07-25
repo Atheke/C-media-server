@@ -3,7 +3,8 @@ project(VideoServer)
 
 set(CMAKE_CXX_STANDARD 17)
 
-find_package(Boost REQUIRED COMPONENTS system)
+find_package(Boost REQUIRED)
 
 add_executable(server server.cpp)
-target_link_libraries(server PRIVATE Boost::system pthread)
+
+target_link_libraries(server PRIVATE Boost::headers pthread)

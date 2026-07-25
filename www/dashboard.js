@@ -13,7 +13,25 @@ class VideoPlayerController {
 
     setupHLS() {
         if (Hls.isSupported()) {
-            const hls = new Hls();
+            const hls = new Hls({
+                debug: true
+            });
+
+            hls.on(Hls.Events.ERROR, function(event, data) {
+                console.log("HLS ERROR:", data);
+            });
+
+            hls.on(Hls.Events.MANIFEST_PARSED, function() {
+                console.log("Manifest parsed successfully");
+            });
+
+            hls.on(Hls.Events.LEVEL_LOADED, function(event, data) {
+                console.log("Level loaded:", data);
+            });
+
+            hls.on(Hls.Events.FRAG_LOADING, function(event, data) {
+                console.log("Loading fragment:", data.frag.url);
+            });
             hls.loadSource('http://localhost:8080/media/hls_output/master.m3u8');
             hls.attachMedia(this.video);
             hls.on(Hls.Events.MANIFEST_PARSED, () => {
